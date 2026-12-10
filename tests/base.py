@@ -111,6 +111,26 @@ class GoogleSearchConsoleBaseTest(unittest.TestCase):
                 self.REPLICATION_METHOD: self.INCREMENTAL,
                 self.REPLICATION_KEYS: {"date"},
             },
+            "performance_report_generative_ai_date": {
+                self.PRIMARY_KEYS: {"site_url", "search_type", "date"},
+                self.REPLICATION_METHOD: self.INCREMENTAL,
+                self.REPLICATION_KEYS: {"date"},
+            },
+            "performance_report_generative_ai_country": {
+                self.PRIMARY_KEYS: {"site_url", "search_type", "date", "country"},
+                self.REPLICATION_METHOD: self.INCREMENTAL,
+                self.REPLICATION_KEYS: {"date"},
+            },
+            "performance_report_generative_ai_device": {
+                self.PRIMARY_KEYS: {"site_url", "search_type", "date", "device"},
+                self.REPLICATION_METHOD: self.INCREMENTAL,
+                self.REPLICATION_KEYS: {"date"},
+            },
+            "performance_report_generative_ai_page": {
+                self.PRIMARY_KEYS: {"site_url", "search_type", "date", "page"},
+                self.REPLICATION_METHOD: self.INCREMENTAL,
+                self.REPLICATION_KEYS: {"date"},
+            },
         }
 
     def expected_streams(self):
@@ -119,7 +139,13 @@ class GoogleSearchConsoleBaseTest(unittest.TestCase):
 
     @staticmethod
     def exclude_streams():
-        return {"performance_report_custom"}
+        return {
+            "performance_report_custom",
+            "performance_report_generative_ai_date",
+            "performance_report_generative_ai_country",
+            "performance_report_generative_ai_device",
+            "performance_report_generative_ai_page",
+        }
 
     def expected_primary_keys(self):
         """return a dictionary with key of table name and value as a set of

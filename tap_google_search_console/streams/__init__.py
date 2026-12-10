@@ -3,6 +3,10 @@ from .performance_reports import (
     PerformanceReportCustom,
     PerformanceReportDate,
     PerformanceReportDevices,
+    PerformanceReportGenerativeAiCountry,
+    PerformanceReportGenerativeAiDate,
+    PerformanceReportGenerativeAiDevice,
+    PerformanceReportGenerativeAiPage,
     PerformanceReportPage,
     PerformanceReportQuery,
 )
@@ -18,4 +22,8 @@ STREAMS = {
     PerformanceReportDevices.tap_stream_id: PerformanceReportDevices,
     PerformanceReportPage.tap_stream_id: PerformanceReportPage,
     PerformanceReportQuery.tap_stream_id: PerformanceReportQuery,
+    PerformanceReportGenerativeAiDate.tap_stream_id: PerformanceReportGenerativeAiDate,
+    PerformanceReportGenerativeAiCountry.tap_stream_id: PerformanceReportGenerativeAiCountry,
+    PerformanceReportGenerativeAiDevice.tap_stream_id: PerformanceReportGenerativeAiDevice,
+    PerformanceReportGenerativeAiPage.tap_stream_id: PerformanceReportGenerativeAiPage,
 }

@@ -17,6 +17,7 @@ This tap:
     - Device (Summary for Site and Search Type by Date and Device)
     - Page (Summary for Site and Search Type by Date and Page)
     - Query (Summary for Site and Search Type by Date and Query)
+    - Generative AI Date, Country, Device, Page (the same summaries for performance in generative AI features only)
 - Outputs the schema for each resource
 - Incrementally pulls data based on the input state
 
@@ -103,6 +104,17 @@ This tap:
   - Bookmark: date (date-time)
 - Transformations: Fields camelCase to snake_case, denest dimensions key/values, remove keys list node
 
+[**performance_report_generative_ai_date, _country, _device, _page (POST)**](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)
+- Performance in generative AI features only (AI Overviews, AI Mode, generative AI features in Discover), requested with `scope: generativeAi`
+- Endpoint: https://www.googleapis.com/webmasters/v3/sites/{site_url}/searchAnalytics/query
+- Primary keys: site_url, search_type, date, and the stream's dimension (country, device or page)
+- Foreign keys: site_url
+- Search types: discover, web, webMultimodal (device: web, webMultimodal)
+- Replication strategy: Incremental (query filtered based on date)
+  - Filters: site_url, searchType, startDate (bookmark, at the earliest 2026-05-18, the first day Google provides), endDate (current date)
+  - Bookmark: date (date-time)
+- The API returns no position and no query breakdown for generative AI features
+- Transformations: Fields camelCase to snake_case, denest dimensions key/values, remove keys list node
 
 ## Authentication
 The [**Google Search Console Setup & Authentication**](https://drive.google.com/open?id=1FojlvtLwS0-BzGS37R0jEXtwSHqSiO1Uw-7RKQQO-C4) Google Doc provides instructions show how to configure the Google Search Console for your domain and website URLs, configure Google Cloud to authorize/verify your domain ownership, generate an API key (client_id, client_secret), authenticate and generate a refresh_token, and prepare your tap config.json with the necessary parameters.
