@@ -278,9 +278,8 @@ class IncrementalTableStream(BaseStream, ABC):
                     self.write_bookmark(state, site_url, sub_type, bookmark_value)
                     LOGGER.info(f"There are no raw data records for date window {start_dt_tm} to {end_dt_tm}, "
                                 f" from offset value {offset}")
-                    start_dt_tm, end_dt_tm = self.modify_start_end_dt_tm(end_dt_tm)
                 transformed_data = []
-                if self.data_key in data:
+                if data and self.data_key in data:
                     transformed_data = transform_json(
                         data,
                         self.tap_stream_id,
@@ -292,7 +291,6 @@ class IncrementalTableStream(BaseStream, ABC):
 
                 if not transformed_data:
                     self.write_bookmark(state, site_url, sub_type, bookmark_value)
-                    start_dt_tm, end_dt_tm = self.modify_start_end_dt_tm(end_dt_tm)
 
                 self.validate_keys_in_data(transformed_data)
                 LOGGER.info(f"Total synced records for {sub_type} {self.tap_stream_id}: {len(transformed_data)}")
